@@ -1,0 +1,645 @@
+
+DIA-NN 2.7.0 Academia  (Data-Independent Acquisition by Neural Networks)
+Compiled on Sep 15 2026 21:29:05
+Current date and time: Fri Nov 27 13:46:02 2026
+CPU: GenuineIntel 12th Gen Intel(R) Core(TM) i7-12700
+SIMD instructions: AVX AVX2 FMA SSE4.1 SSE4.2 
+Logical CPU cores: 20
+26Gb out of 31Gb RAM is free
+diann.exe --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_A.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_B.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_C.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_D.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_A.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_B.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_C.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_D.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_A.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_B.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_C.raw --f D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_D.raw --lib D:\tims_data\!_predicted_libraries_!\human_single_kont_350-1200.predicted.speclib --threads 20 --verbose 1 --out D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib.parquet --qvalue 0.05 --matrices --out-lib D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib-lib.parquet --gen-spec-lib --reannotate --fasta D:\FASTA\240325-homo_single-kont.fasta --min-pep-len 7 --max-pep-len 30 --min-pr-mz 300 --max-pr-mz 1200 --min-pr-charge 2 --max-pr-charge 4 --min-fr-mz 100 --max-fr-mz 1700 --cut K*,R* --missed-cleavages 1 --unimod4 --var-mods 2 --var-mod UniMod:35,15.994915,M --mass-acc 15 --mass-acc-ms1 15 --peptidoforms --reanalyse --rt-profiling 
+
+Thread number set to 20
+Output will be filtered at 0.05 FDR
+Precursor/protein x samples expression level matrices will be saved along with the main report
+A spectral library will be generated
+Library precursors will be reannotated using the FASTA database
+Min peptide length set to 7
+Max peptide length set to 30
+Min precursor m/z set to 300
+Max precursor m/z set to 1200
+Min precursor charge set to 2
+Max precursor charge set to 4
+Min fragment m/z set to 100
+Max fragment m/z set to 1700
+In silico digest will involve cuts at K*,R*
+Maximum number of missed cleavages set to 1
+Cysteine carbamidomethylation enabled as a fixed modification
+Maximum number of variable modifications set to 2
+Modification UniMod:35 with mass delta 15.9949 at M will be considered as variable
+Peptidoform scoring enabled
+MBR enabled; .quant files will only be saved to disk during the first pass
+The spectral library (if generated) will retain the original spectra but will include empirically-aligned RTs
+Mass accuracy will be fixed to 1.5e-05 (MS2) and 1.5e-05 (MS1)
+The following variable modifications will be localised: UniMod:35 
+
+12 files will be processed
+[0:00] Loading spectral library D:\tims_data\!_predicted_libraries_!\human_single_kont_350-1200.predicted.speclib
+[0:04] Library annotated with sequence database(s): D:\FASTA\240325-homo_single-kont.fasta
+[0:04] Spectral library loaded: 20816 protein isoforms, 29809 protein groups and 4087912 precursors in 1842499 elution groups (targets and decoys).
+[0:04] Loading FASTA D:\FASTA\240325-homo_single-kont.fasta
+[0:16] Reannotating library precursors with information from the FASTA database
+[0:19] Finding proteotypic peptides (assuming that the list of UniProt ids provided for each peptide is complete)
+[0:19] 4087912 precursors generated
+[0:19] Protein names missing for some isoforms
+[0:19] Gene names missing for some isoforms
+[0:19] Library contains 20569 proteins, and 20362 genes
+[0:21] Initialising library
+
+First pass: generating a spectral library from DIA data
+
+[0:28] File #1/12
+[0:28] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_A.raw
+[1:08] Pre-processing...
+[1:09] 2724 MS1 and 108925 MS2 scans in 2724 (inferred) and 908 (encoded) cycles, 3572719 precursors in range
+[1:09] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[1:35] RT window set to 7.99048
+[1:35] Peak width: 3.76
+[1:35] Scan window radius set to 8
+[1:35] Recommended MS1 mass accuracy setting: 6 ppm
+[1:51] Searching decoys
+[3:49] Main search
+[7:40] Removing low confidence identifications
+[8:18] Removing interfering precursors
+[8:25] Training neural networks on 185268 target and 171305 decoy PSMs
+[10:21] Training neural networks on 185268 target and 163529 decoy PSMs
+[12:13] Precursors at 1% peptidoform FDR: 96445
+[12:14] Number of IDs at 0.01 FDR: 100304
+[12:14] Calculating protein q-values
+[12:14] Number of genes identified at 1% FDR: 7566 (precursor-level), 6948 (protein-level) (inference performed using proteotypic peptides only)
+[12:14] Quantification
+[12:15] Precursors with scored PTMs at 1% FDR: 4288 out of 4849 considered
+[12:15] Precursors with all scored PTM sites unoccupied at 1% FDR: 92157
+[12:15] Precursors with PTMs localised (when required) with > 90% confidence: 4117 out of 4288
+[12:16] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_A.raw.quant
+
+[12:16] File #2/12
+[12:16] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_B.raw
+[12:51] Pre-processing...
+[12:52] 2720 MS1 and 108764 MS2 scans in 2720 (inferred) and 907 (encoded) cycles, 3572719 precursors in range
+[12:53] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[13:19] RT window set to 7.87441
+[13:19] Recommended MS1 mass accuracy setting: 6 ppm
+[13:31] Searching decoys
+[15:33] Main search
+[19:32] Removing low confidence identifications
+[20:12] Removing interfering precursors
+[20:19] Training neural networks on 191179 target and 179015 decoy PSMs
+[22:21] Training neural networks on 191179 target and 171932 decoy PSMs
+[24:18] Precursors at 1% peptidoform FDR: 97123
+[24:19] Number of IDs at 0.01 FDR: 100861
+[24:19] Calculating protein q-values
+[24:19] Number of genes identified at 1% FDR: 7466 (precursor-level), 6764 (protein-level) (inference performed using proteotypic peptides only)
+[24:19] Quantification
+[24:20] Precursors with scored PTMs at 1% FDR: 7486 out of 8212 considered
+[24:20] Precursors with all scored PTM sites unoccupied at 1% FDR: 89637
+[24:20] Precursors with PTMs localised (when required) with > 90% confidence: 7237 out of 7486
+[24:21] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_B.raw.quant
+
+[24:21] File #3/12
+[24:21] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_C.raw
+[24:48] Pre-processing...
+[24:49] 2693 MS1 and 107717 MS2 scans in 2693 (inferred) and 898 (encoded) cycles, 3572719 precursors in range
+[24:49] Calibrating with mass accuracies 24 (MS1), 21 (MS2)
+[25:22] RT window set to 7.78176
+[25:22] Recommended MS1 mass accuracy setting: 7 ppm
+[25:37] Searching decoys
+[27:16] Main search
+[30:29] Removing low confidence identifications
+[31:01] Removing interfering precursors
+[31:08] Training neural networks on 167608 target and 153870 decoy PSMs
+[32:52] Training neural networks on 167608 target and 147735 decoy PSMs
+[34:32] Precursors at 1% peptidoform FDR: 86477
+[34:33] Number of IDs at 0.01 FDR: 89544
+[34:33] Calculating protein q-values
+[34:33] Number of genes identified at 1% FDR: 7128 (precursor-level), 6432 (protein-level) (inference performed using proteotypic peptides only)
+[34:33] Quantification
+[34:34] Precursors with scored PTMs at 1% FDR: 2314 out of 2600 considered
+[34:34] Precursors with all scored PTM sites unoccupied at 1% FDR: 84163
+[34:34] Precursors with PTMs localised (when required) with > 90% confidence: 2224 out of 2314
+[34:35] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_C.raw.quant
+
+[34:35] File #4/12
+[34:35] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_D.raw
+[35:05] Pre-processing...
+[35:06] 2704 MS1 and 108133 MS2 scans in 2704 (inferred) and 902 (encoded) cycles, 3572719 precursors in range
+[35:07] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[35:33] RT window set to 8.39787
+[35:33] Recommended MS1 mass accuracy setting: 6 ppm
+[35:49] Searching decoys
+[37:45] Main search
+[41:34] Removing low confidence identifications
+[42:11] Removing interfering precursors
+[42:18] Training neural networks on 178121 target and 164343 decoy PSMs
+[44:09] Training neural networks on 178121 target and 156793 decoy PSMs
+[45:55] Precursors at 1% peptidoform FDR: 92309
+[45:55] Number of IDs at 0.01 FDR: 95687
+[45:55] Calculating protein q-values
+[45:56] Number of genes identified at 1% FDR: 7430 (precursor-level), 6747 (protein-level) (inference performed using proteotypic peptides only)
+[45:56] Quantification
+[45:57] Precursors with scored PTMs at 1% FDR: 2463 out of 2730 considered
+[45:57] Precursors with all scored PTM sites unoccupied at 1% FDR: 89846
+[45:57] Precursors with PTMs localised (when required) with > 90% confidence: 2346 out of 2463
+[45:57] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_D.raw.quant
+
+[45:57] File #5/12
+[45:57] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_A.raw
+[46:27] Pre-processing...
+[46:29] 2716 MS1 and 108616 MS2 scans in 2716 (inferred) and 906 (encoded) cycles, 3572719 precursors in range
+[46:29] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[46:56] RT window set to 8.82133
+[46:56] Recommended MS1 mass accuracy setting: 6 ppm
+[47:13] Searching decoys
+[49:25] Main search
+[53:45] Removing low confidence identifications
+[54:22] Removing interfering precursors
+[54:29] Training neural networks on 180368 target and 165529 decoy PSMs
+[56:22] Training neural networks on 180368 target and 157811 decoy PSMs
+[58:09] Precursors at 1% peptidoform FDR: 93080
+[58:10] Number of IDs at 0.01 FDR: 96490
+[58:10] Calculating protein q-values
+[58:10] Number of genes identified at 1% FDR: 7428 (precursor-level), 6670 (protein-level) (inference performed using proteotypic peptides only)
+[58:10] Quantification
+[58:11] Precursors with scored PTMs at 1% FDR: 2390 out of 2724 considered
+[58:11] Precursors with all scored PTM sites unoccupied at 1% FDR: 90690
+[58:11] Precursors with PTMs localised (when required) with > 90% confidence: 2286 out of 2390
+[58:12] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_A.raw.quant
+
+[58:12] File #6/12
+[58:12] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_B.raw
+[58:46] Pre-processing...
+[58:48] 2725 MS1 and 108996 MS2 scans in 2725 (inferred) and 909 (encoded) cycles, 3572719 precursors in range
+[58:48] Calibrating with mass accuracies 24 (MS1), 21 (MS2)
+[59:15] RT window set to 8.76952
+[59:15] Recommended MS1 mass accuracy setting: 8 ppm
+[59:27] Searching decoys
+[61:40] Main search
+[66:03] Removing low confidence identifications
+[66:46] Removing interfering precursors
+[66:54] Training neural networks on 192975 target and 181112 decoy PSMs
+[68:57] Training neural networks on 192975 target and 173039 decoy PSMs
+[70:53] Precursors at 1% peptidoform FDR: 98445
+[70:54] Number of IDs at 0.01 FDR: 102295
+[70:54] Calculating protein q-values
+[70:54] Number of genes identified at 1% FDR: 7534 (precursor-level), 6845 (protein-level) (inference performed using proteotypic peptides only)
+[70:54] Quantification
+[70:55] Precursors with scored PTMs at 1% FDR: 4369 out of 4809 considered
+[70:55] Precursors with all scored PTM sites unoccupied at 1% FDR: 94076
+[70:55] Precursors with PTMs localised (when required) with > 90% confidence: 4201 out of 4369
+[70:56] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_B.raw.quant
+
+[70:56] File #7/12
+[70:56] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_C.raw
+[71:22] Pre-processing...
+[71:23] 2700 MS1 and 107975 MS2 scans in 2700 (inferred) and 900 (encoded) cycles, 3572719 precursors in range
+[71:24] Calibrating with mass accuracies 23 (MS1), 20 (MS2)
+[71:49] RT window set to 8.59487
+[71:49] Recommended MS1 mass accuracy setting: 7 ppm
+[72:04] Searching decoys
+[74:13] Main search
+[78:35] Removing low confidence identifications
+[79:20] Removing interfering precursors
+[79:31] Training neural networks on 200094 target and 198690 decoy PSMs
+[81:43] Training neural networks on 200094 target and 191303 decoy PSMs
+[83:50] Precursors at 1% peptidoform FDR: 88140
+[83:51] Number of IDs at 0.01 FDR: 91244
+[83:51] Calculating protein q-values
+[83:51] Number of genes identified at 1% FDR: 7306 (precursor-level), 6637 (protein-level) (inference performed using proteotypic peptides only)
+[83:51] Quantification
+[83:52] Precursors with scored PTMs at 1% FDR: 1894 out of 2097 considered
+[83:52] Precursors with all scored PTM sites unoccupied at 1% FDR: 86246
+[83:52] Precursors with PTMs localised (when required) with > 90% confidence: 1807 out of 1894
+[83:53] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_C.raw.quant
+
+[83:53] File #8/12
+[83:53] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_D.raw
+[84:24] Pre-processing...
+[84:25] 2710 MS1 and 108367 MS2 scans in 2710 (inferred) and 904 (encoded) cycles, 3572719 precursors in range
+[84:26] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[84:52] RT window set to 8.34349
+[84:52] Recommended MS1 mass accuracy setting: 6 ppm
+[85:08] Searching decoys
+[87:07] Main search
+[91:01] Removing low confidence identifications
+[91:39] Removing interfering precursors
+[91:48] Training neural networks on 183976 target and 171515 decoy PSMs
+[93:41] Training neural networks on 183976 target and 163703 decoy PSMs
+[95:32] Precursors at 1% peptidoform FDR: 93478
+[95:33] Number of IDs at 0.01 FDR: 96994
+[95:33] Calculating protein q-values
+[95:33] Number of genes identified at 1% FDR: 7471 (precursor-level), 6750 (protein-level) (inference performed using proteotypic peptides only)
+[95:33] Quantification
+[95:34] Precursors with scored PTMs at 1% FDR: 1968 out of 2318 considered
+[95:34] Precursors with all scored PTM sites unoccupied at 1% FDR: 91510
+[95:34] Precursors with PTMs localised (when required) with > 90% confidence: 1875 out of 1968
+[95:35] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_D.raw.quant
+
+[95:35] File #9/12
+[95:35] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_A.raw
+[96:06] Pre-processing...
+[96:07] 2716 MS1 and 108622 MS2 scans in 2716 (inferred) and 906 (encoded) cycles, 3572719 precursors in range
+[96:08] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[96:34] RT window set to 8.66754
+[96:34] Recommended MS1 mass accuracy setting: 7 ppm
+[96:47] Searching decoys
+[98:52] Main search
+[102:57] Removing low confidence identifications
+[103:36] Removing interfering precursors
+[103:43] Training neural networks on 183561 target and 170604 decoy PSMs
+[105:38] Training neural networks on 183561 target and 162727 decoy PSMs
+[107:27] Precursors at 1% peptidoform FDR: 94055
+[107:28] Number of IDs at 0.01 FDR: 97187
+[107:28] Calculating protein q-values
+[107:28] Number of genes identified at 1% FDR: 7288 (precursor-level), 6623 (protein-level) (inference performed using proteotypic peptides only)
+[107:28] Quantification
+[107:29] Precursors with scored PTMs at 1% FDR: 2801 out of 3143 considered
+[107:29] Precursors with all scored PTM sites unoccupied at 1% FDR: 91254
+[107:29] Precursors with PTMs localised (when required) with > 90% confidence: 2675 out of 2801
+[107:30] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_A.raw.quant
+
+[107:30] File #10/12
+[107:30] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_B.raw
+[107:56] Pre-processing...
+[107:57] 2688 MS1 and 107516 MS2 scans in 2688 (inferred) and 896 (encoded) cycles, 3572719 precursors in range
+[107:58] Calibrating with mass accuracies 24 (MS1), 21 (MS2)
+[108:29] RT window set to 7.60196
+[108:29] Recommended MS1 mass accuracy setting: 6 ppm
+[108:43] Searching decoys
+[110:15] Main search
+[113:13] Removing low confidence identifications
+[113:43] Removing interfering precursors
+[113:49] Training neural networks on 153813 target and 140713 decoy PSMs
+[115:22] Training neural networks on 153813 target and 134864 decoy PSMs
+[116:53] Precursors at 1% peptidoform FDR: 81441
+[116:53] Number of IDs at 0.01 FDR: 84394
+[116:53] Calculating protein q-values
+[116:54] Number of genes identified at 1% FDR: 6890 (precursor-level), 6243 (protein-level) (inference performed using proteotypic peptides only)
+[116:54] Quantification
+[116:54] Precursors with scored PTMs at 1% FDR: 2249 out of 2523 considered
+[116:54] Precursors with all scored PTM sites unoccupied at 1% FDR: 79192
+[116:54] Precursors with PTMs localised (when required) with > 90% confidence: 2165 out of 2249
+[116:55] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_B.raw.quant
+
+[116:55] File #11/12
+[116:55] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_C.raw
+[117:25] Pre-processing...
+[117:26] 2706 MS1 and 108233 MS2 scans in 2706 (inferred) and 902 (encoded) cycles, 3572719 precursors in range
+[117:27] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[117:53] RT window set to 9.35725
+[117:53] Recommended MS1 mass accuracy setting: 6 ppm
+[118:10] Searching decoys
+[120:14] Main search
+[124:19] Removing low confidence identifications
+[124:55] Removing interfering precursors
+[125:02] Training neural networks on 172251 target and 159604 decoy PSMs
+[126:49] Training neural networks on 172251 target and 152901 decoy PSMs
+[128:32] Precursors at 1% peptidoform FDR: 88586
+[128:33] Number of IDs at 0.01 FDR: 92093
+[128:33] Calculating protein q-values
+[128:33] Number of genes identified at 1% FDR: 7177 (precursor-level), 6505 (protein-level) (inference performed using proteotypic peptides only)
+[128:34] Quantification
+[128:34] Precursors with scored PTMs at 1% FDR: 3095 out of 3517 considered
+[128:34] Precursors with all scored PTM sites unoccupied at 1% FDR: 85491
+[128:34] Precursors with PTMs localised (when required) with > 90% confidence: 2976 out of 3095
+[128:35] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_C.raw.quant
+
+[128:35] File #12/12
+[128:35] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_D.raw
+[129:08] Pre-processing...
+[129:09] 2711 MS1 and 108430 MS2 scans in 2711 (inferred) and 904 (encoded) cycles, 3572719 precursors in range
+[129:10] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[129:36] RT window set to 8.61877
+[129:36] Recommended MS1 mass accuracy setting: 7 ppm
+[129:53] Searching decoys
+[131:52] Main search
+[135:47] Removing low confidence identifications
+[136:23] Removing interfering precursors
+[136:30] Training neural networks on 178834 target and 165649 decoy PSMs
+[138:22] Training neural networks on 178834 target and 158402 decoy PSMs
+[140:10] Precursors at 1% peptidoform FDR: 92201
+[140:11] Number of IDs at 0.01 FDR: 95867
+[140:11] Calculating protein q-values
+[140:11] Number of genes identified at 1% FDR: 7345 (precursor-level), 6625 (protein-level) (inference performed using proteotypic peptides only)
+[140:11] Quantification
+[140:12] Precursors with scored PTMs at 1% FDR: 3218 out of 3643 considered
+[140:12] Precursors with all scored PTM sites unoccupied at 1% FDR: 88983
+[140:12] Precursors with PTMs localised (when required) with > 90% confidence: 3086 out of 3218
+[140:13] Quantification information saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_D.raw.quant
+
+[140:13] Cross-run analysis
+[140:13] Reading quantification information: 12 files
+[140:26] Target precursors at 1% global q-value: 133536
+[140:27] Quantifying peptides
+[140:55] Assembling protein groups
+[140:56] Quantifying proteins
+[140:56] Calculating q-values for protein and gene groups
+[140:59] Calculating global q-values for protein and gene groups
+[140:59] Protein groups with global q-value <= 0.01: 7570
+[141:04] Compressed report saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib-first-pass.parquet. Use R 'arrow' or Python 'PyArrow' package to process
+[141:04] Site report saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib-first-pass.site_report.parquet
+[141:04] Saving precursor levels matrix
+[141:04] Precursor levels matrix (1% precursor and protein group FDR) saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib-first-pass.pr_matrix.tsv.
+[141:04] Manifest saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib-first-pass.manifest.txt
+[141:04] Stats report saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib-first-pass.stats.tsv
+[141:05] Generating spectral library:
+[141:07] 152390 target and 9819 decoy precursors saved
+[141:07] Spectral library saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib-lib.parquet
+
+[141:07] Loading spectral library D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib-lib.parquet
+[141:10] Spectral library loaded: 13075 protein isoforms, 13008 protein groups and 162209 precursors in 136478 elution groups (targets and decoys).
+[141:10] Loading protein annotations from FASTA D:\FASTA\240325-homo_single-kont.fasta
+[141:10] Annotating library proteins with information from the FASTA database
+[141:10] Protein names missing for some isoforms
+[141:10] Gene names missing for some isoforms
+[141:10] Library contains 12940 proteins, and 12902 genes
+[141:10] Initialising library
+[141:11] Saving the library to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib-lib.parquet.skyline.speclib
+
+
+Second pass: using the newly created spectral library to reanalyse the data
+
+[141:11] File #1/12
+[141:11] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_A.raw
+[141:18] Pre-processing...
+[141:19] 2724 MS1 and 108925 MS2 scans in 2724 (inferred) and 908 (encoded) cycles, 152390 precursors in range
+[141:19] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[141:20] RT window set to 3.09847
+[141:20] Recommended MS1 mass accuracy setting: 6 ppm
+[141:20] Searching decoys
+[141:26] Main search
+[141:39] Removing low confidence identifications
+[141:52] Removing interfering precursors
+[141:54] Training neural networks on 112884 target and 119038 decoy PSMs
+[143:04] Training neural networks on 112884 target and 118586 decoy PSMs
+[144:13] Precursors at 1% peptidoform FDR: 107363
+[144:13] Number of IDs at 0.01 FDR: 111164
+[144:13] Calculating protein q-values
+[144:14] Number of genes identified at 1% FDR: 7522 (precursor-level), 7174 (protein-level) (inference performed using proteotypic peptides only)
+[144:14] Quantification
+[144:14] Precursors with scored PTMs at 1% FDR: 4877 out of 5177 considered
+[144:14] Precursors with all scored PTM sites unoccupied at 1% FDR: 102579
+[144:14] Precursors with PTMs localised (when required) with > 90% confidence: 4737 out of 4877
+
+[144:15] File #2/12
+[144:15] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_B.raw
+[144:21] Pre-processing...
+[144:21] 2720 MS1 and 108764 MS2 scans in 2720 (inferred) and 907 (encoded) cycles, 152390 precursors in range
+[144:21] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[144:22] RT window set to 3.14315
+[144:22] Recommended MS1 mass accuracy setting: 6 ppm
+[144:23] Searching decoys
+[144:30] Main search
+[144:43] Removing low confidence identifications
+[144:57] Removing interfering precursors
+[144:59] Training neural networks on 113062 target and 119538 decoy PSMs
+[146:10] Training neural networks on 113062 target and 118944 decoy PSMs
+[147:19] Precursors at 1% peptidoform FDR: 108309
+[147:19] Number of IDs at 0.01 FDR: 112500
+[147:19] Calculating protein q-values
+[147:19] Number of genes identified at 1% FDR: 7457 (precursor-level), 7174 (protein-level) (inference performed using proteotypic peptides only)
+[147:19] Quantification
+[147:20] Precursors with scored PTMs at 1% FDR: 6493 out of 6845 considered
+[147:20] Precursors with all scored PTM sites unoccupied at 1% FDR: 101992
+[147:20] Precursors with PTMs localised (when required) with > 90% confidence: 6343 out of 6493
+
+[147:20] File #3/12
+[147:20] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_C.raw
+[147:25] Pre-processing...
+[147:26] 2693 MS1 and 107717 MS2 scans in 2693 (inferred) and 898 (encoded) cycles, 152390 precursors in range
+[147:26] Calibrating with mass accuracies 24 (MS1), 21 (MS2)
+[147:27] RT window set to 3.08794
+[147:27] Recommended MS1 mass accuracy setting: 7 ppm
+[147:28] Searching decoys
+[147:33] Main search
+[147:46] Removing low confidence identifications
+[147:58] Removing interfering precursors
+[148:00] Training neural networks on 111754 target and 117948 decoy PSMs
+[149:10] Training neural networks on 111754 target and 117649 decoy PSMs
+[150:19] Precursors at 1% peptidoform FDR: 100407
+[150:19] Number of IDs at 0.01 FDR: 104522
+[150:19] Calculating protein q-values
+[150:19] Number of genes identified at 1% FDR: 7254 (precursor-level), 7015 (protein-level) (inference performed using proteotypic peptides only)
+[150:19] Quantification
+[150:20] Precursors with scored PTMs at 1% FDR: 3066 out of 3289 considered
+[150:20] Precursors with all scored PTM sites unoccupied at 1% FDR: 97363
+[150:20] Precursors with PTMs localised (when required) with > 90% confidence: 2941 out of 3066
+
+[150:20] File #4/12
+[150:20] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\0Hour_Onvan_500ng_D.raw
+[150:25] Pre-processing...
+[150:25] 2704 MS1 and 108133 MS2 scans in 2704 (inferred) and 902 (encoded) cycles, 152390 precursors in range
+[150:25] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[150:27] RT window set to 3.07234
+[150:27] Recommended MS1 mass accuracy setting: 6 ppm
+[150:27] Searching decoys
+[150:33] Main search
+[150:46] Removing low confidence identifications
+[150:59] Removing interfering precursors
+[151:01] Training neural networks on 112716 target and 118369 decoy PSMs
+[152:12] Training neural networks on 112716 target and 118183 decoy PSMs
+[153:20] Precursors at 1% peptidoform FDR: 105833
+[153:20] Number of IDs at 0.01 FDR: 109555
+[153:20] Calculating protein q-values
+[153:20] Number of genes identified at 1% FDR: 7410 (precursor-level), 7082 (protein-level) (inference performed using proteotypic peptides only)
+[153:20] Quantification
+[153:21] Precursors with scored PTMs at 1% FDR: 3260 out of 3431 considered
+[153:21] Precursors with all scored PTM sites unoccupied at 1% FDR: 102624
+[153:21] Precursors with PTMs localised (when required) with > 90% confidence: 3132 out of 3260
+
+[153:21] File #5/12
+[153:21] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_A.raw
+[153:26] Pre-processing...
+[153:27] 2716 MS1 and 108616 MS2 scans in 2716 (inferred) and 906 (encoded) cycles, 152390 precursors in range
+[153:27] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[153:28] RT window set to 3.08441
+[153:28] Recommended MS1 mass accuracy setting: 7 ppm
+[153:29] Searching decoys
+[153:35] Main search
+[153:49] Removing low confidence identifications
+[154:02] Removing interfering precursors
+[154:04] Training neural networks on 113015 target and 118983 decoy PSMs
+[155:15] Training neural networks on 113015 target and 118612 decoy PSMs
+[156:24] Precursors at 1% peptidoform FDR: 107980
+[156:25] Number of IDs at 0.01 FDR: 111497
+[156:25] Calculating protein q-values
+[156:25] Number of genes identified at 1% FDR: 7414 (precursor-level), 7114 (protein-level) (inference performed using proteotypic peptides only)
+[156:25] Quantification
+[156:25] Precursors with scored PTMs at 1% FDR: 3329 out of 3530 considered
+[156:25] Precursors with all scored PTM sites unoccupied at 1% FDR: 104758
+[156:25] Precursors with PTMs localised (when required) with > 90% confidence: 3198 out of 3329
+
+[156:26] File #6/12
+[156:26] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_B.raw
+[156:31] Pre-processing...
+[156:31] 2725 MS1 and 108996 MS2 scans in 2725 (inferred) and 909 (encoded) cycles, 152390 precursors in range
+[156:31] Calibrating with mass accuracies 23 (MS1), 21 (MS2)
+[156:32] RT window set to 3.08228
+[156:33] Recommended MS1 mass accuracy setting: 8 ppm
+[156:33] Searching decoys
+[156:40] Main search
+[156:54] Removing low confidence identifications
+[157:08] Removing interfering precursors
+[157:10] Training neural networks on 112372 target and 118843 decoy PSMs
+[158:21] Training neural networks on 112372 target and 117907 decoy PSMs
+[159:31] Precursors at 1% peptidoform FDR: 109053
+[159:31] Number of IDs at 0.01 FDR: 113934
+[159:31] Calculating protein q-values
+[159:31] Number of genes identified at 1% FDR: 7460 (precursor-level), 7107 (protein-level) (inference performed using proteotypic peptides only)
+[159:31] Quantification
+[159:32] Precursors with scored PTMs at 1% FDR: 4748 out of 5119 considered
+[159:32] Precursors with all scored PTM sites unoccupied at 1% FDR: 104391
+[159:32] Precursors with PTMs localised (when required) with > 90% confidence: 4622 out of 4748
+
+[159:33] File #7/12
+[159:33] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_C.raw
+[159:37] Pre-processing...
+[159:38] 2700 MS1 and 107975 MS2 scans in 2700 (inferred) and 900 (encoded) cycles, 152390 precursors in range
+[159:38] Calibrating with mass accuracies 23 (MS1), 20 (MS2)
+[159:39] RT window set to 3.05518
+[159:39] Recommended MS1 mass accuracy setting: 6 ppm
+[159:40] Searching decoys
+[159:46] Main search
+[159:58] Removing low confidence identifications
+[160:10] Removing interfering precursors
+[160:12] Training neural networks on 111928 target and 117987 decoy PSMs
+[161:22] Training neural networks on 111928 target and 117605 decoy PSMs
+[162:32] Precursors at 1% peptidoform FDR: 101200
+[162:32] Number of IDs at 0.01 FDR: 105423
+[162:32] Calculating protein q-values
+[162:32] Number of genes identified at 1% FDR: 7374 (precursor-level), 7097 (protein-level) (inference performed using proteotypic peptides only)
+[162:32] Quantification
+[162:33] Precursors with scored PTMs at 1% FDR: 2700 out of 2870 considered
+[162:33] Precursors with all scored PTM sites unoccupied at 1% FDR: 98500
+[162:33] Precursors with PTMs localised (when required) with > 90% confidence: 2571 out of 2700
+
+[162:33] File #8/12
+[162:33] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\12Hour_Onvan_500ng_D.raw
+[162:38] Pre-processing...
+[162:39] 2710 MS1 and 108367 MS2 scans in 2710 (inferred) and 904 (encoded) cycles, 152390 precursors in range
+[162:39] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[162:40] RT window set to 3.05408
+[162:40] Recommended MS1 mass accuracy setting: 6 ppm
+[162:41] Searching decoys
+[162:47] Main search
+[163:00] Removing low confidence identifications
+[163:14] Removing interfering precursors
+[163:16] Training neural networks on 111987 target and 118124 decoy PSMs
+[164:26] Training neural networks on 111987 target and 117247 decoy PSMs
+[165:36] Precursors at 1% peptidoform FDR: 106045
+[165:36] Number of IDs at 0.01 FDR: 110051
+[165:36] Calculating protein q-values
+[165:36] Number of genes identified at 1% FDR: 7411 (precursor-level), 7102 (protein-level) (inference performed using proteotypic peptides only)
+[165:36] Quantification
+[165:37] Precursors with scored PTMs at 1% FDR: 2893 out of 3093 considered
+[165:37] Precursors with all scored PTM sites unoccupied at 1% FDR: 103273
+[165:37] Precursors with PTMs localised (when required) with > 90% confidence: 2786 out of 2893
+
+[165:37] File #9/12
+[165:37] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_A.raw
+[165:42] Pre-processing...
+[165:43] 2716 MS1 and 108622 MS2 scans in 2716 (inferred) and 906 (encoded) cycles, 152390 precursors in range
+[165:43] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[165:44] RT window set to 3.12067
+[165:44] Recommended MS1 mass accuracy setting: 7 ppm
+[165:45] Searching decoys
+[165:51] Main search
+[166:04] Removing low confidence identifications
+[166:18] Removing interfering precursors
+[166:20] Training neural networks on 112149 target and 118132 decoy PSMs
+[167:30] Training neural networks on 112149 target and 116550 decoy PSMs
+[168:38] Precursors at 1% peptidoform FDR: 105699
+[168:39] Number of IDs at 0.01 FDR: 109793
+[168:39] Calculating protein q-values
+[168:39] Number of genes identified at 1% FDR: 7427 (precursor-level), 7064 (protein-level) (inference performed using proteotypic peptides only)
+[168:39] Quantification
+[168:39] Precursors with scored PTMs at 1% FDR: 3616 out of 3878 considered
+[168:39] Precursors with all scored PTM sites unoccupied at 1% FDR: 102185
+[168:39] Precursors with PTMs localised (when required) with > 90% confidence: 3482 out of 3616
+
+[168:40] File #10/12
+[168:40] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_B.raw
+[168:44] Pre-processing...
+[168:45] 2688 MS1 and 107516 MS2 scans in 2688 (inferred) and 896 (encoded) cycles, 152390 precursors in range
+[168:45] Calibrating with mass accuracies 24 (MS1), 21 (MS2)
+[168:47] RT window set to 3.04009
+[168:47] Recommended MS1 mass accuracy setting: 7 ppm
+[168:48] Searching decoys
+[168:53] Main search
+[169:05] Removing low confidence identifications
+[169:17] Removing interfering precursors
+[169:19] Training neural networks on 110208 target and 116832 decoy PSMs
+[170:28] Training neural networks on 110208 target and 116541 decoy PSMs
+[171:37] Precursors at 1% peptidoform FDR: 95185
+[171:37] Number of IDs at 0.01 FDR: 99183
+[171:37] Calculating protein q-values
+[171:37] Number of genes identified at 1% FDR: 7071 (precursor-level), 6826 (protein-level) (inference performed using proteotypic peptides only)
+[171:37] Quantification
+[171:38] Precursors with scored PTMs at 1% FDR: 3050 out of 3246 considered
+[171:38] Precursors with all scored PTM sites unoccupied at 1% FDR: 92260
+[171:38] Precursors with PTMs localised (when required) with > 90% confidence: 2920 out of 3050
+
+[171:38] File #11/12
+[171:38] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_C.raw
+[171:42] Pre-processing...
+[171:43] 2706 MS1 and 108233 MS2 scans in 2706 (inferred) and 902 (encoded) cycles, 152390 precursors in range
+[171:43] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[171:44] RT window set to 3.06335
+[171:44] Recommended MS1 mass accuracy setting: 6 ppm
+[171:45] Searching decoys
+[171:51] Main search
+[172:04] Removing low confidence identifications
+[172:17] Removing interfering precursors
+[172:19] Training neural networks on 111953 target and 118705 decoy PSMs
+[173:29] Training neural networks on 111953 target and 118253 decoy PSMs
+[174:38] Precursors at 1% peptidoform FDR: 102089
+[174:39] Number of IDs at 0.01 FDR: 106008
+[174:39] Calculating protein q-values
+[174:39] Number of genes identified at 1% FDR: 7475 (precursor-level), 7058 (protein-level) (inference performed using proteotypic peptides only)
+[174:39] Quantification
+[174:39] Precursors with scored PTMs at 1% FDR: 3872 out of 4153 considered
+[174:39] Precursors with all scored PTM sites unoccupied at 1% FDR: 98217
+[174:39] Precursors with PTMs localised (when required) with > 90% confidence: 3757 out of 3872
+
+[174:40] File #12/12
+[174:40] Loading run D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\72Hour_Onvan_500ng_D.raw
+[174:45] Pre-processing...
+[174:46] 2711 MS1 and 108430 MS2 scans in 2711 (inferred) and 904 (encoded) cycles, 152390 precursors in range
+[174:46] Calibrating with mass accuracies 24 (MS1), 20 (MS2)
+[174:47] RT window set to 3.05767
+[174:47] Recommended MS1 mass accuracy setting: 7 ppm
+[174:48] Searching decoys
+[174:54] Main search
+[175:07] Removing low confidence identifications
+[175:20] Removing interfering precursors
+[175:22] Training neural networks on 112198 target and 118457 decoy PSMs
+[176:33] Training neural networks on 112198 target and 118033 decoy PSMs
+[177:41] Precursors at 1% peptidoform FDR: 103525
+[177:41] Number of IDs at 0.01 FDR: 107886
+[177:41] Calculating protein q-values
+[177:41] Number of genes identified at 1% FDR: 7402 (precursor-level), 7120 (protein-level) (inference performed using proteotypic peptides only)
+[177:41] Quantification
+[177:42] Precursors with scored PTMs at 1% FDR: 3897 out of 4135 considered
+[177:42] Precursors with all scored PTM sites unoccupied at 1% FDR: 99655
+[177:42] Precursors with PTMs localised (when required) with > 90% confidence: 3768 out of 3897
+
+[177:43] Cross-run analysis
+[177:43] Reading quantification information: 12 files
+[177:46] Target precursors at 1% global q-value: 131641
+[177:46] Quantifying peptides
+[181:43] Quantification parameters: 0.301076, 0.000972722, 0.00034875, 0.0101031, 0.0124383, 0.0113796, 0.0863465, 0.070352, 0.0777825, 0.0129197, 0.0305087, 0.0140815, 0.404162, 0.0574012, 0.0876149, 0.0307546
+[182:01] Quantifying proteins
+[182:01] Calculating q-values for protein and gene groups
+[182:02] Calculating global q-values for protein and gene groups
+[182:02] Protein groups with global q-value <= 0.01: 7461
+[182:07] Compressed report saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib.parquet. Use R 'arrow' or Python 'PyArrow' package to process
+[182:07] Site report saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib.site_report.parquet
+[182:07] Saving precursor levels matrix
+[182:08] Precursor levels matrix (1% precursor and protein group FDR) saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib.pr_matrix.tsv.
+[182:08] Saving protein group levels matrix
+[182:08] Protein groups matrix saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib.pg_matrix.tsv.
+[182:08] Saving gene group levels matrix
+[182:08] Gene groups matrix saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib.gg_matrix.tsv.
+[182:08] Saving unique genes levels matrix
+[182:08] Unique genes matrix saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib.unique_genes_matrix.tsv.
+[182:08] Manifest saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib.manifest.txt
+[182:08] Stats report saved to D:\tims_data\zapocty_2026\pxd054453_human_cancer_onvansertib\onvansertib.stats.tsv
+
