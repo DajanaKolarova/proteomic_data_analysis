@@ -1,0 +1,7 @@
+varianta	kontrast	hlavni	varianta_n	prekryv	jaccard	stejny_smer
+imputace_leva_strana	d12_vs_0	215	197	188	0.839	1
+imputace_leva_strana	d72_vs_0	654	620	594	0.874	1
+imputace_leva_strana	d72_vs_12	825	794	754	0.872	1
+bez_odlehleho_vzorku	d12_vs_0	215	213	203	0.902	1
+bez_odlehleho_vzorku	d72_vs_0	654	585	542	0.778	1
+bez_odlehleho_vzorku	d72_vs_12	825	782	714	0.8	1

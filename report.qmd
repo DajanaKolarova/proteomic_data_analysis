@@ -1,0 +1,125 @@
+---
+title: "Proteomická analýza datasetu PXD054453: účinek inhibitoru PLK1 onvansertibu na proteom sféroidů HCT116"
+author: "Jméno Příjmení"
+date: today
+lang: cs
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    geometry: margin=2.2cm
+    fontsize: 10pt
+    pdf-engine: xelatex
+    number-sections: true
+    fig-pos: "H"
+    keep-tex: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+# Celá analýza se spouští odtud: skripty 01-03 vytvoří všechny tabulky a obrázky ve složce out_dir/.
+# Spuštění: quarto render report.qmd   (z kořenové složky projektu: data_dir/, 01-03 .R, report.qmd)
+set.seed(2026)
+library(dplyr); library(knitr)
+out_dir <- "out_dir"
+invisible(capture.output({
+  for (s in c("01_priprava_dat_QC.R", "02_predzpracovani_limma.R", "03_grafy_funkcni_analyza.R"))
+    source(s, encoding = "UTF-8")
+}))
+res  <- read.delim(file.path(out_dir, "vysledky_diferencialni_analyza.tsv"), check.names = FALSE)
+cit  <- read.delim(file.path(out_dir, "citlivostni_analyza.tsv"))
+odl  <- read.delim(file.path(out_dir, "qc_odlehlost.tsv"))
+zv   <- read.delim(file.path(out_dir, "proteiny_zap_vyp.tsv"))
+pocty <- function(k) c(up = sum(res[[paste0(k, "_vyznam")]] == "up"), down = sum(res[[paste0(k, "_vyznam")]] == "down"))
+P <- sapply(c("d12_vs_0", "d72_vs_0", "d72_vs_12"), pocty)
+```
+
+# Úvod
+
+Onvansertib je selektivní inhibitor kinázy PLK1, která řídí mitózu. Dataset PXD054453 (Fries et al., 2025, *J. Mass Spectrom.* 60:e5137) obsahuje proteom 3D sféroidů kolorektální linie HCT116 po 0, 12 a 72 h expozice onvansertibu, vždy ve čtyřech replikátech, měřený DIA metodou a zpracovaný v DIA-NN. Cílem je zjistit, které proteiny a procesy se po ošetření mění, a výsledky porovnat s publikací.
+
+Kontrolou je čas 0 h, tj. účinek léčiva je zde zaměněn s časem v kultuře (sféroidy rostou a zrají i bez léčiva); to omezuje interpretaci kontrastů (viz Diskuse).
+
+# Metody
+
+**Načtení a filtrace (krok 1).** Z reportu DIA-NN (`r format(nrow(report), big.mark = " ")` řádků) jsme ponechali řádky s `Q.Value`, `PG.Q.Value` i `Global.PG.Q.Value` ≤ 0,01 (report byl původně filtrován na 5 % FDR) a s kvantifikací `PG.MaxLFQ` > 0. Odstranili jsme 102 proteinových skupin kontaminantů (prefix `cont`). Výsledná matice má `r nrow(L)` proteinových skupin × 12 vzorků, podíl chybějících hodnot `r round(100 * mean(is.na(L)), 1)` %.
+
+**Kontrola kvality (krok 2).** Posuzovali jsme rozdělení intenzit, korelace mezi vzorky, PCA a objektivní míry odlehlosti každého vzorku vůči vlastní skupině (korelace uvnitř skupiny, vzdálenost v PCA s vynecháním vzorku, MAD, podíl proteinů s největší odchylkou a metriky z DIA-NN).
+
+**Předzpracování (krok 3).** Hodnoty `PG.MaxLFQ` jsme transformovali log2. Protein jsme testovali, pokud byl kvantifikován alespoň ve 3 ze 4 replikátů alespoň v jedné skupině. Chybějící hodnoty jsme v hlavní analýze neimputovali (limma je zvládne po proteinech); imputace posunutým normálním rozdělením (průměr − 1,8 SD, šířka 0,3 SD, po vzorcích) byla použita jen v citlivostní analýze a pro zobrazení heatmapy. Další normalizaci jsme neprováděli, protože LFQ intenzity jsou již normalizovány a mediány vzorků se liší jen minimálně.
+
+**Diferenciální analýza (krok 4).** Použili jsme lineární modely s empirickým Bayesem (limma, `~0 + skupina`) a kontrasty 12 h vs. 0 h, 72 h vs. 0 h a 72 h vs. 12 h. P-hodnoty jsme upravili Benjaminiho-Hochbergovou metodou. Za významné považujeme proteiny s adj. *p* < 0,05 a |log2FC| ≥ 0,5.
+
+**Funkční analýza (krok 6).** Obohacení GO termínů (BP, CC, MF) jsme testovali zvlášť pro zvýšené a snížené proteiny každého kontrastu (ORA, `clusterProfiler`), s pozadím tvořeným všemi testovanými proteiny; doplňkově jsme provedli GSEA řazenou podle moderované *t*-statistiky. Použitý software a verze jsou uvedeny v příloze.
+
+# Výsledky
+
+## Kontrola kvality
+
+```{r qc}
+#| fig-cap: "PCA log2 intenzit proteinů (proteiny změřené ve všech 12 vzorcích)."
+#| out-width: "70%"
+include_graphics(file.path(out_dir, "qc_pca.png"))
+```
+
+První dvě hlavní komponenty vysvětlují `r round(ve[1], 1)` % a `r round(ve[2], 1)` % variability a jasně oddělují tři časové skupiny. Mediány intenzit jsou mezi vzorky téměř shodné a průměrná korelace vzorků je ≥ 0,988. Nejvýraznější odchylku od vlastní skupiny má vzorek 72Hour_B (z-skóre vzdálenosti v PCA `r round(odl$d_PCA_z[odl$vzorek == "72Hour_B"], 2)`, nejméně precursorů a nejvyšší podíl chybějících hodnot). Shodu více měr (a ne jedinou míru) jsme zvolili jako kritérium vyřazení; protože ostatní míry odlehlost jasně nepotvrdily, **ponechali jsme všech 12 vzorků** a ověřili jsme vliv 72Hour_B citlivostní analýzou (níže).
+
+## Předzpracování a diferenciální analýza
+
+Po filtru platných hodnot zůstalo `r nrow(res)` proteinových skupin. Rozložení p-hodnot má ostrý vrchol u nuly a jinak plochý průběh, model je tedy kalibrovaný.
+
+```{r tab-de}
+tab <- data.frame(Kontrast = c("12 h vs. 0 h", "72 h vs. 0 h", "72 h vs. 12 h"),
+                  Zvýšené = P["up", ], Snížené = P["down", ])
+kable(tab, caption = "Počty významných proteinů (adj. p < 0,05 a |log2FC| ≥ 0,5).", row.names = FALSE)
+```
+
+Proteinů zapnutých/vypnutých (ve 4/4 replikátech jedné skupiny a ve 0/4 jiné), které limma nemůže otestovat, bylo celkem `r nrow(zv)` (tabulka `proteiny_zap_vyp.tsv`); nejvíce jich bylo přítomno ve 4/4 vzorcích v 0 h a chybělo v 72 h (11).
+
+```{r volcano}
+#| fig-cap: "Volcano ploty tří kontrastů. Čárkovaně prahy adj. p = 0,05 a |log2FC| = 0,5."
+#| layout-ncol: 3
+include_graphics(file.path(out_dir, "volcano_d12_vs_0.png"))
+include_graphics(file.path(out_dir, "volcano_d72_vs_0.png"))
+include_graphics(file.path(out_dir, "volcano_d72_vs_12.png"))
+```
+
+```{r heat}
+#| fig-cap: "Heatmapa 300 nejvýznamnějších proteinů podle F-testu (z-skóre po řádcích; chybějící hodnoty doplněny jen pro zobrazení)."
+#| out-width: "55%"
+include_graphics(file.path(out_dir, "heatmapa.png"))
+```
+
+## Citlivostní analýza
+
+```{r cit}
+kable(cit, digits = 3, caption = "Shoda významných proteinů s hlavní analýzou (Jaccardův index, shoda směru změny).")
+```
+
+Výsledky se s imputací a po vyřazení 72Hour_B shodují v 78–90 % významných proteinů a směr změny je u společných proteinů vždy stejný; závěry tedy nejsou závislé na jediném vzorku ani na zvolené práci s chybějícími hodnotami.
+
+## Funkční analýza
+
+*K doplnění po spuštění `03_grafy_funkcni_analyza.R` s balíčky `clusterProfiler` a `org.Hs.eg.db`: tabulka nejvýznamnějších termínů GO pro zvýšené a snížené proteiny každého kontrastu (`out_dir/obohaceni_ORA.tsv`, obrázky `obohaceni_<kontrast>.png`).*
+
+```{r fa, eval = file.exists(file.path(out_dir, "obohaceni_ORA.tsv"))}
+ora <- read.delim(file.path(out_dir, "obohaceni_ORA.tsv"))
+top <- ora |> filter(ontologie == "BP") |> group_by(kontrast, smer) |> slice_min(p.adjust, n = 3) |> ungroup() |>
+  select(kontrast, smer, Description, Count, p.adjust)
+kable(top, digits = 4, caption = "Tři nejvýznamnější GO termíny (BP) pro každý kontrast a směr změny.")
+```
+
+# Diskuse
+
+*K doplnění po společné diskusi: biologická interpretace (mitotická zástava a deregulace buněčného cyklu při inhibici PLK1, vliv času v kultuře na sféroidy) a srovnání s publikací Fries et al. (2025): shoda a rozdíly v počtu a typu změněných proteinů, a rozdíly v pipeline (filtrace, normalizace, imputace, prahy).*
+
+Omezení: kontrolou je 0 h, takže se účinek léčiva nedá oddělit od vlivu času; kontrast 72 h vs. 0 h proto zahrnuje obojí. Čtyři replikáty dávají omezenou sílu testu pro malé změny. Hlavní analýza neimputuje, takže proteiny zcela chybějící v jedné skupině se testují zvlášť (zapnuto/vypnuto).
+
+# Příloha
+
+```{r session}
+cat(paste(R.version.string, "| limma", as.character(packageVersion("limma")), "| ggplot2", as.character(packageVersion("ggplot2"))))
+```
